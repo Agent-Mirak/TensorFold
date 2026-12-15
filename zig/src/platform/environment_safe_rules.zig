@@ -108,6 +108,7 @@ pub const rules = [_]Rule{
     .{ .name = "FZ_VERIFY_OVERLAP", .scope = .flashnext, .kind = .flag, .blank_default = false, .forms = "0 or 1 (0 verifies on a serial encoder; default 1)" },
     .{ .name = "FZ_SETTLE_SYNC", .scope = .flashnext, .kind = .flag, .blank_default = false, .forms = "0 or 1 (set drops the cross-round fence; default unset)" },
     .{ .name = "TF_QWEN4_DFLASH_SHARED_2", .scope = .common, .kind = .flag, .blank_default = false, .forms = "0 or 1 (default 0; 1 drafts a Qwen4 DFlash2 round of exactly two readers in one shared pass of 8 rows, 4 a reader)" },
+    .{ .name = "TF_QWEN4_METAL_CHUNK_INVARIANT_PREFILL", .scope = .common, .kind = .flag, .blank_default = false, .forms = "0 or 1 (default 0; 1 cuts Qwen4 Metal prompt forwards on one fixed absolute tile grid over the per-row kernels; refused by name on every other opener)" },
     .{ .name = "TF_QWEN4_PREFILL_INVARIANT", .scope = .common, .kind = .flag, .blank_default = false, .forms = "0 or 1 (default 0; 1 runs Qwen4 Metal prompt chunks on the per-row kernels so any cut gives the same bits, and sizes wide prompt windows by chip tier)" },
     .{ .name = "TF_QWEN4_SSD_SPARSE_STATE", .scope = .common, .kind = .flag, .blank_default = false, .forms = "0 or 1 (default 0; 1 persists Qwen4 sparse-index state in exact SSD prompt cache images)" },
     .{ .name = "TF_Q4_ROWPAR_QKN", .scope = .common, .kind = .flag, .blank_default = false, .forms = "0 or 1 (default 0; 1 runs Qwen4 Metal 3 QK RMSNorm, RoPE and KV cache staging in one row-parallel dispatch, the same bits)" },
